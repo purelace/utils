@@ -42,7 +42,7 @@ impl StackMint {
 
     #[must_use]
     pub const fn is_value_in_use(&self, value: u8) -> bool {
-        value < self.next && !self.get_bit(value as usize)
+        value < self.next && !self.get_bit(value)
     }
 
     #[must_use]
@@ -61,7 +61,7 @@ impl StackMint {
             for i in 0..8u8 {
                 let bit = (range >> i) & 0b_00000001;
                 if bit == 1 {
-                    self.set_bit(index, false);
+                    self.set_bit(index as u8, false);
                     return Some(index.safe_as::<u8>() + bit + 1);
                 }
             }
@@ -77,32 +77,32 @@ impl StackMint {
     }
 
     pub const fn recycle(&mut self, value: u8) {
-        if value == self.next || self.get_bit(value as usize) {
+        if value == self.next || self.get_bit(value) {
             return;
         }
 
         if value == self.next - 1 {
             self.next -= 1;
         } else {
-            self.set_bit(value as usize, true);
+            self.set_bit(value, true);
             self.returned += 1;
         }
     }
 
-    const fn get_bit(&self, index: usize) -> bool {
+    const fn get_bit(&self, index: u8) -> bool {
         let byte_index = index / 8;
         let offset = index - byte_index * 8;
-        (self.bytes[byte_index] >> offset) & 1 == 1
+        (self.bytes[byte_index as usize] >> offset) & 1 == 1
     }
 
-    const fn set_bit(&mut self, index: usize, value: bool) {
+    const fn set_bit(&mut self, index: u8, value: bool) {
         let byte_index = index / 8;
         let offset = index - byte_index * 8;
         let mask = 1 << offset;
         if value {
-            self.bytes[byte_index] |= mask;
+            self.bytes[byte_index as usize] |= mask;
         } else {
-            self.bytes[byte_index] &= !mask;
+            self.bytes[byte_index as usize] &= !mask;
         }
     }
 }
