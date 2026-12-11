@@ -97,3 +97,17 @@ fn set_bit_shift_overflow_issue() {
         mint.recycle(i);
     }
 }
+
+#[test]
+fn unset_middle() {
+    let mut mint = StackMint::new(1);
+    let id0 = mint.issue().unwrap();
+    let id1 = mint.issue().unwrap();
+    let id2 = mint.issue().unwrap();
+    mint.recycle(id0);
+    let id3 = mint.issue().unwrap();
+
+    assert_eq!(id1, 2);
+    assert_eq!(id2, 3);
+    assert_eq!(id3, 1);
+}
