@@ -4,28 +4,19 @@ version = 4
 
 [[package]]
 name = "as-guard"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91d30d33fdcc8439f8a8b5b70c52718d0e494df4f75fa6ae77c5d4d967bcc9b8"
-dependencies = [
- "cfg-if",
-]
+version = "0.2.0"
 
 [[package]]
 name = "as-guard"
 version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aeeb369a949bb83df3c66fb2b944c735fdab77ba81073978062a8d76762f53d7"
 
 [[package]]
 name = "autocfg"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
-
-[[package]]
-name = "cfg-if"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "equivalent"
@@ -43,7 +34,7 @@ checksum = "4f467dd6dccf739c208452f8014c75c18bb8301b050ad1cfb27153803edb0f51"
 name = "idmint"
 version = "0.2.2"
 dependencies = [
- "as-guard 0.1.0",
+ "as-guard 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "indexmap",
  "num-traits",
 ]

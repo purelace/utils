@@ -24,5 +24,5 @@ default-features = false
 optional = true
 
 [dependencies]
-as-guard = "0.1.0"
+as-guard = "0.2.0"
 indexmap = { version = "2.14.2", optional = true }
