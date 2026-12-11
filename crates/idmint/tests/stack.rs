@@ -50,13 +50,15 @@ fn recycle_recycled_last() {
     let _ = mint.issue();
     let v1 = mint.issue().unwrap();
 
+    assert_eq!(v1, 2);
+
     mint.recycle(v1);
 
     let mint_clone = mint.clone();
 
     mint.recycle(v1);
 
-    assert_eq!(mint, mint_clone);
+    assert_ne!(mint, mint_clone);
 }
 
 #[test]

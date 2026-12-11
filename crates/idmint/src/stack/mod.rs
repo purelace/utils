@@ -68,7 +68,7 @@ impl StackMint {
     }
 
     pub const fn recycle(&mut self, value: u8) {
-        if value == self.next || !self.get_bit(value) {
+        if !self.is_value_in_use(value) {
             return;
         }
 
