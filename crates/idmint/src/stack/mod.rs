@@ -9,7 +9,7 @@ use as_guard::AsGuard;
 pub struct StackMint {
     next: u8,
     returned: u8,
-    bytes: [u8; 256],
+    bytes: [u8; 32],
 }
 
 #[cfg_attr(coverage_nightly, coverage(off))]
@@ -25,7 +25,7 @@ impl StackMint {
         Self {
             next: reserved,
             returned: 0,
-            bytes: [0; 256],
+            bytes: [0; 32],
         }
     }
 
