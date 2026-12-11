@@ -5,9 +5,6 @@ version = 4
 [[package]]
 name = "as-guard"
 version = "0.1.0"
-dependencies = [
- "cfg-if",
-]
 
 [[package]]
 name = "as-guard"

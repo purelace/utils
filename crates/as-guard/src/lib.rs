@@ -16,12 +16,14 @@ macro_rules! define_as_guard_runtime {
             #[doc = "of logic errors during development."]
             fn convert(self) -> $to {
                 let $ident = self;
-                cfg_if::cfg_if! {
-                    if #[cfg(feature = "debug")] {
+                cfg_select! {
+                    feature = "debug" => {
                         debug_assert!(<$to>::try_from(self).is_ok());
-                    } else if #[cfg(feature = "release")] {
+                    }
+                    feature = "release" => {
                         assert!(<$to>::try_from(self).is_ok());
-                    } else {
+                    }
+                    _ => {
                         panic!("Select 'debug' or 'release' feature");
                     }
                 }
