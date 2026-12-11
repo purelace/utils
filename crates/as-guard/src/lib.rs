@@ -154,4 +154,18 @@ define_as_guard_runtime!(usize, i64, s => s.cast_signed());
 define_as_guard_runtime!(usize, i128, s => s.cast_signed());
 define_as_guard_runtime!(usize, isize, s => s.cast_signed());
 
+define_as_guard_runtime!(u16, u8);
+
+define_as_guard_runtime!(u32, u8);
+define_as_guard_runtime!(u32, u16);
+
+define_as_guard_runtime!(u64, u8);
+define_as_guard_runtime!(u64, u16);
+define_as_guard_runtime!(u64, u32);
+
+define_as_guard_runtime!(u128, u8);
+define_as_guard_runtime!(u128, u16);
+define_as_guard_runtime!(u128, u32);
+define_as_guard_runtime!(u128, u64);
+
 define_as_guard_runtime!(f32, f64, s => f64::from(s));
