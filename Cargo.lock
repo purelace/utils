@@ -5,15 +5,15 @@ version = 4
 [[package]]
 name = "as-guard"
 version = "0.1.0"
-
-[[package]]
-name = "as-guard"
-version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91d30d33fdcc8439f8a8b5b70c52718d0e494df4f75fa6ae77c5d4d967bcc9b8"
 dependencies = [
  "cfg-if",
 ]
+
+[[package]]
+name = "as-guard"
+version = "0.2.0"
 
 [[package]]
 name = "autocfg"
@@ -43,7 +43,7 @@ checksum = "4f467dd6dccf739c208452f8014c75c18bb8301b050ad1cfb27153803edb0f51"
 name = "idmint"
 version = "0.2.2"
 dependencies = [
- "as-guard 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "as-guard 0.1.0",
  "indexmap",
  "num-traits",
 ]
