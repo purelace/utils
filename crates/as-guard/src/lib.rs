@@ -24,7 +24,7 @@ macro_rules! define_as_guard_runtime {
                         assert!(<$to>::try_from(self).is_ok());
                     }
                     _ => {
-                        panic!("Select 'debug' or 'release' feature");
+                        compile_error!("Select 'debug' or 'release' feature");
                     }
                 }
                 $cast as $to
