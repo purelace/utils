@@ -32,7 +32,7 @@ checksum = "4f467dd6dccf739c208452f8014c75c18bb8301b050ad1cfb27153803edb0f51"
 
 [[package]]
 name = "idmint"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "as-guard 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "indexmap",
