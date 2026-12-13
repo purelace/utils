@@ -62,7 +62,9 @@ impl Mint for U8Mint {
     /// Returns the last used value (in the entire range)
     #[inline]
     fn last(&self) -> Self::Value {
-        self.next.saturating_sub(1)
+        self.next
+            .saturating_sub(1)
+            .min(self.reserved.saturating_sub(1))
     }
 
     #[inline]

@@ -126,4 +126,5 @@ fn recycle_reserved() {
     assert_eq!(mint.used(), 4);
     mint.recycle(3);
     assert_eq!(mint.used(), 3);
+    assert_eq!(mint.last(), Some(2));
 }
