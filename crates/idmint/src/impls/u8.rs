@@ -155,6 +155,12 @@ impl NonZeroU8Mint {
     }
 }
 
+impl core::fmt::Debug for NonZeroU8Mint {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
 impl Mint for NonZeroU8Mint {
     type Value = NonZeroU8;
     type Length = u8;
