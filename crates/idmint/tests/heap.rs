@@ -1,10 +1,10 @@
 #![cfg(feature = "heap")]
 
-use idmint::HeapMint;
+use idmint::{Mint, impls::HeapMint};
 
 #[test]
 fn issue_and_recycle_last() {
-    let mut mint = HeapMint::<usize>::new(0);
+    let mut mint = HeapMint::<usize>::default();
     assert_eq!(mint.last(), 0);
     assert_eq!(mint.issue(), Some(0));
     assert_eq!(mint.issue(), Some(1));
@@ -25,10 +25,10 @@ fn issue_and_recycle_middle() {
     mint.recycle(2);
 
     assert_eq!(mint.used(), 3); // [0, 1, _, 3]
-    assert!(mint.is_value_in_use(0));
-    assert!(mint.is_value_in_use(1));
-    assert!(!mint.is_value_in_use(2)); // Recycled
-    assert!(mint.is_value_in_use(3));
+    assert!(mint.is_value_in_use(&0));
+    assert!(mint.is_value_in_use(&1));
+    assert!(!mint.is_value_in_use(&2)); // Recycled
+    assert!(mint.is_value_in_use(&3));
 
     assert_eq!(mint.issue(), Some(2));
 }

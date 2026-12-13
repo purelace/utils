@@ -1,58 +1,26 @@
-#![cfg(feature = "stack")]
-
 use as_guard::AsGuard;
 
-#[derive(Debug, Clone)]
-#[cfg_attr(feature = "partial_ord", derive(PartialOrd, Ord))]
-#[cfg_attr(feature = "partial_eq", derive(PartialEq, Eq))]
-#[cfg_attr(feature = "hash", derive(Hash))]
-pub struct StackMint {
+use crate::{mint::Mint, Coin};
+
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct U8Mint {
     next: u8,
     returned: u8,
     bytes: [u8; 32],
 }
 
-#[cfg_attr(coverage_nightly, coverage(off))]
-impl Default for StackMint {
+impl Default for U8Mint {
     fn default() -> Self {
         Self::new(0)
     }
 }
 
-impl StackMint {
-    #[must_use]
-    pub fn new(reserved: u8) -> Self {
-        let mut instance = Self {
-            next: 0,
-            returned: 0,
-            bytes: [0; 32],
-        };
+impl Mint for U8Mint {
+    type Value = u8;
+    type Length = u8;
 
-        for _ in 0..reserved {
-            let _ = instance.issue();
-        }
-
-        instance
-    }
-
-    #[must_use]
-    pub const fn used(&self) -> u8 {
-        self.next - self.returned
-    }
-
-    /// Returns the last used value (in the entire range)
-    #[must_use]
-    pub const fn last(&self) -> u8 {
-        self.next.saturating_sub(1)
-    }
-
-    #[must_use]
-    pub const fn is_value_in_use(&self, value: u8) -> bool {
-        self.get_bit(value)
-    }
-
-    #[must_use]
-    pub fn issue(&mut self) -> Option<u8> {
+    #[inline]
+    fn issue(&mut self) -> Option<Self::Value> {
         if self.returned != 0 {
             return Some(self.get_returned());
         }
@@ -67,8 +35,9 @@ impl StackMint {
         None
     }
 
-    pub const fn recycle(&mut self, value: u8) {
-        if !self.is_value_in_use(value) {
+    #[inline]
+    fn recycle(&mut self, value: Self::Value) {
+        if !self.is_value_in_use(&value) {
             return;
         }
 
@@ -78,6 +47,39 @@ impl StackMint {
             self.unset_bit(value);
             self.returned += 1;
         }
+    }
+
+    #[inline]
+    fn used(&self) -> Self::Length {
+        self.next - self.returned
+    }
+
+    /// Returns the last used value (in the entire range)
+    #[inline]
+    fn last(&self) -> Self::Value {
+        self.next.saturating_sub(1)
+    }
+
+    #[inline]
+    fn is_value_in_use(&self, value: &Self::Value) -> bool {
+        self.get_bit(*value)
+    }
+}
+
+impl U8Mint {
+    #[must_use]
+    pub fn new(reserved: u8) -> Self {
+        let mut instance = Self {
+            next: 0,
+            returned: 0,
+            bytes: [0; 32],
+        };
+
+        for _ in 0..reserved {
+            let _ = instance.issue();
+        }
+
+        instance
     }
 
     fn get_returned(&mut self) -> u8 {
@@ -117,5 +119,21 @@ impl StackMint {
     const fn unset_bit(&mut self, value: u8) {
         let (index, mask) = self.get_index_and_mask(value);
         self.bytes[index as usize] &= !mask;
+    }
+}
+
+impl Coin for u8 {
+    type Mint = U8Mint;
+
+    fn new(value: <Self::Mint as Mint>::Value) -> Self {
+        value
+    }
+
+    fn as_inner(&self) -> &<Self::Mint as Mint>::Value {
+        self
+    }
+
+    fn to_inner(self) -> <Self::Mint as Mint>::Value {
+        self
     }
 }

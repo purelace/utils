@@ -1,8 +1,8 @@
-use idmint::StackMint;
+use idmint::{IdMint, impls::U8Mint};
 
 #[test]
 fn issue_and_recycle_last() {
-    let mut mint = StackMint::new(0);
+    let mut mint = IdMint::<u8>::default();
     assert_eq!(mint.last(), 0);
     assert_eq!(mint.issue(), Some(0));
     assert_eq!(mint.issue(), Some(1));
@@ -14,7 +14,7 @@ fn issue_and_recycle_last() {
 
 #[test]
 fn issue_and_recycle_middle() {
-    let mut mint = StackMint::new(1);
+    let mut mint = IdMint::<u8>::new(U8Mint::new(1));
     assert_eq!(mint.issue(), Some(1));
     assert_eq!(mint.issue(), Some(2));
     assert_eq!(mint.issue(), Some(3));
@@ -23,10 +23,10 @@ fn issue_and_recycle_middle() {
     mint.recycle(2);
 
     assert_eq!(mint.used(), 3); // [0, 1, _, 3]
-    assert!(mint.is_value_in_use(0));
-    assert!(mint.is_value_in_use(1));
-    assert!(!mint.is_value_in_use(2)); // Recycled
-    assert!(mint.is_value_in_use(3));
+    assert!(mint.is_value_in_use(&0));
+    assert!(mint.is_value_in_use(&1));
+    assert!(!mint.is_value_in_use(&2)); // Recycled
+    assert!(mint.is_value_in_use(&3));
 
     assert_eq!(mint.issue(), Some(2));
 }
@@ -34,19 +34,19 @@ fn issue_and_recycle_middle() {
 #[test]
 fn reserve() {
     // Reserved: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (10 elements)
-    let mint = StackMint::new(10);
+    let mint = IdMint::<u8>::new(U8Mint::new(10));
     assert_eq!(mint.last(), 9);
 }
 
 #[test]
 fn overflow() {
-    let mut mint = StackMint::new(u8::MAX);
+    let mut mint = IdMint::<u8>::new(U8Mint::new(u8::MAX));
     assert_eq!(mint.issue(), None);
 }
 
 #[test]
 fn recycle_recycled_last() {
-    let mut mint = StackMint::new(1);
+    let mut mint = IdMint::<u8>::new(U8Mint::new(1));
     let _ = mint.issue();
     let v1 = mint.issue().unwrap();
 
@@ -63,7 +63,7 @@ fn recycle_recycled_last() {
 
 #[test]
 fn recycle_recycled_middle() {
-    let mut mint = StackMint::new(1);
+    let mut mint = IdMint::<u8>::new(U8Mint::new(1));
     let _ = mint.issue();
     let v1 = mint.issue().unwrap();
     let _ = mint.issue();
@@ -79,16 +79,16 @@ fn recycle_recycled_middle() {
 
 #[test]
 fn get_bit_shift_overflow_issue() {
-    let mint = StackMint::new(32);
+    let mint = IdMint::<u8>::new(U8Mint::new(32));
     // 0.1-0.2 versions will panic at value more than 7
     for i in 0..32 {
-        assert!(mint.is_value_in_use(i));
+        assert!(mint.is_value_in_use(&i));
     }
 }
 
 #[test]
 fn set_bit_shift_overflow_issue() {
-    let mut mint = StackMint::new(0);
+    let mut mint = IdMint::<u8>::default();
     for i in 0..32 {
         assert_eq!(mint.issue(), Some(i));
     }
@@ -102,7 +102,7 @@ fn set_bit_shift_overflow_issue() {
 
 #[test]
 fn unset_middle() {
-    let mut mint = StackMint::new(1);
+    let mut mint = IdMint::<u8>::new(U8Mint::new(1));
     let id0 = mint.issue().unwrap();
     let id1 = mint.issue().unwrap();
     let id2 = mint.issue().unwrap();
