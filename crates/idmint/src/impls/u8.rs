@@ -1,3 +1,5 @@
+use core::num::NonZeroU8;
+
 use as_guard::AsGuard;
 
 use crate::{Coin, mint::Mint};
@@ -132,6 +134,61 @@ impl U8Mint {
 
 impl Coin for u8 {
     type Mint = U8Mint;
+
+    fn new(value: <Self::Mint as Mint>::Value) -> Option<Self> {
+        Some(value)
+    }
+
+    fn as_inner(&self) -> &<Self::Mint as Mint>::Value {
+        self
+    }
+
+    fn to_inner(self) -> <Self::Mint as Mint>::Value {
+        self
+    }
+}
+
+pub struct NonZeroU8Mint(U8Mint);
+impl NonZeroU8Mint {
+    pub fn new(reserved: u8) -> Self {
+        Self(U8Mint::new(reserved.saturating_add(1)))
+    }
+}
+
+impl Mint for NonZeroU8Mint {
+    type Value = NonZeroU8;
+    type Length = u8;
+
+    #[inline]
+    fn issue(&mut self) -> Option<Self::Value> {
+        // SAFETY: 0 is reserved value
+        unsafe { Some(NonZeroU8::new_unchecked(self.0.issue()?)) }
+    }
+
+    #[inline]
+    fn recycle(&mut self, value: Self::Value) {
+        self.0.recycle(value.get());
+    }
+
+    #[inline]
+    fn used(&self) -> Self::Length {
+        self.0.used()
+    }
+
+    #[inline]
+    fn last(&self) -> Self::Value {
+        // SAFETY: 0 is reserved value
+        unsafe { NonZeroU8::new_unchecked(self.0.last()) }
+    }
+
+    #[inline]
+    fn is_value_in_use(&self, value: &Self::Value) -> bool {
+        self.0.is_value_in_use(&value.get())
+    }
+}
+
+impl Coin for NonZeroU8 {
+    type Mint = NonZeroU8Mint;
 
     fn new(value: <Self::Mint as Mint>::Value) -> Option<Self> {
         Some(value)
