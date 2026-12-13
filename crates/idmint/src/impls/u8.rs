@@ -2,7 +2,7 @@ use core::num::NonZeroU8;
 
 use as_guard::AsGuard;
 
-use crate::{Coin, mint::Mint};
+use crate::{impl_coin_self, mint::Mint};
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct U8Mint {
@@ -132,21 +132,7 @@ impl U8Mint {
     }
 }
 
-impl Coin for u8 {
-    type Mint = U8Mint;
-
-    fn new(value: <Self::Mint as Mint>::Value) -> Option<Self> {
-        Some(value)
-    }
-
-    fn as_inner(&self) -> &<Self::Mint as Mint>::Value {
-        self
-    }
-
-    fn to_inner(self) -> <Self::Mint as Mint>::Value {
-        self
-    }
-}
+impl_coin_self!(u8, U8Mint);
 
 pub struct NonZeroU8Mint(U8Mint);
 impl NonZeroU8Mint {
@@ -199,18 +185,4 @@ impl Mint for NonZeroU8Mint {
     }
 }
 
-impl Coin for NonZeroU8 {
-    type Mint = NonZeroU8Mint;
-
-    fn new(value: <Self::Mint as Mint>::Value) -> Option<Self> {
-        Some(value)
-    }
-
-    fn as_inner(&self) -> &<Self::Mint as Mint>::Value {
-        self
-    }
-
-    fn to_inner(self) -> <Self::Mint as Mint>::Value {
-        self
-    }
-}
+impl_coin_self!(NonZeroU8, NonZeroU8Mint);
