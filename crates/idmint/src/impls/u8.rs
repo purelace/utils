@@ -6,6 +6,7 @@ use crate::{Coin, mint::Mint};
 pub struct U8Mint {
     next: u8,
     returned: u8,
+    reserved: u8,
     bytes: [u8; 32],
 }
 
@@ -41,6 +42,10 @@ impl Mint for U8Mint {
             return;
         }
 
+        if value < self.reserved {
+            return;
+        }
+
         if value == self.next - 1 {
             self.next -= 1;
         } else {
@@ -72,6 +77,7 @@ impl U8Mint {
         let mut instance = Self {
             next: 0,
             returned: 0,
+            reserved,
             bytes: [0; 32],
         };
 

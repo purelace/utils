@@ -113,3 +113,17 @@ fn unset_middle() {
     assert_eq!(id2, 3);
     assert_eq!(id3, 1);
 }
+
+#[test]
+fn recycle_reserved() {
+    let mut mint = IdMint::<u8>::new(U8Mint::new(3));
+    assert_eq!(mint.issue(), Some(3));
+    assert_eq!(mint.used(), 4);
+    mint.recycle(0);
+    mint.recycle(1);
+    mint.recycle(2);
+
+    assert_eq!(mint.used(), 4);
+    mint.recycle(3);
+    assert_eq!(mint.used(), 3);
+}
