@@ -1,6 +1,6 @@
 use as_guard::AsGuard;
 
-use crate::{mint::Mint, Coin};
+use crate::{Coin, mint::Mint};
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct U8Mint {
@@ -125,8 +125,8 @@ impl U8Mint {
 impl Coin for u8 {
     type Mint = U8Mint;
 
-    fn new(value: <Self::Mint as Mint>::Value) -> Self {
-        value
+    fn new(value: <Self::Mint as Mint>::Value) -> Option<Self> {
+        Some(value)
     }
 
     fn as_inner(&self) -> &<Self::Mint as Mint>::Value {

@@ -8,9 +8,9 @@ pub trait Mint {
     fn is_value_in_use(&self, value: &Self::Value) -> bool;
 }
 
-pub trait Coin {
+pub trait Coin: Sized {
     type Mint: Mint;
-    fn new(value: <Self::Mint as Mint>::Value) -> Self;
+    fn new(value: <Self::Mint as Mint>::Value) -> Option<Self>;
     fn as_inner(&self) -> &<Self::Mint as Mint>::Value;
     fn to_inner(self) -> <Self::Mint as Mint>::Value;
 }
@@ -48,7 +48,7 @@ impl<C: Coin> IdMint<C> {
     }
 
     pub fn issue(&mut self) -> Option<C> {
-        Some(C::new(self.inner.issue()?))
+        C::new(self.inner.issue()?)
     }
 
     pub fn recycle(&mut self, value: C) {
@@ -59,7 +59,7 @@ impl<C: Coin> IdMint<C> {
         self.inner.used()
     }
 
-    pub fn last(&self) -> C {
+    pub fn last(&self) -> Option<C> {
         C::new(self.inner.last())
     }
 

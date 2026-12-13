@@ -3,13 +3,13 @@ use idmint::{IdMint, impls::U8Mint};
 #[test]
 fn issue_and_recycle_last() {
     let mut mint = IdMint::<u8>::default();
-    assert_eq!(mint.last(), 0);
+    assert_eq!(mint.last(), Some(0));
     assert_eq!(mint.issue(), Some(0));
     assert_eq!(mint.issue(), Some(1));
-    assert_eq!(mint.last(), 1);
+    assert_eq!(mint.last(), Some(1));
     mint.recycle(1);
     mint.recycle(0);
-    assert_eq!(mint.last(), 0);
+    assert_eq!(mint.last(), Some(0));
 }
 
 #[test]
@@ -35,7 +35,7 @@ fn issue_and_recycle_middle() {
 fn reserve() {
     // Reserved: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (10 elements)
     let mint = IdMint::<u8>::new(U8Mint::new(10));
-    assert_eq!(mint.last(), 9);
+    assert_eq!(mint.last(), Some(9));
 }
 
 #[test]
