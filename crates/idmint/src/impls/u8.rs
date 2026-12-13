@@ -161,6 +161,12 @@ impl core::fmt::Debug for NonZeroU8Mint {
     }
 }
 
+impl Default for NonZeroU8Mint {
+    fn default() -> Self {
+        Self(U8Mint::new(1))
+    }
+}
+
 impl Mint for NonZeroU8Mint {
     type Value = NonZeroU8;
     type Length = u8;
