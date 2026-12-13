@@ -4,7 +4,7 @@ pub trait Mint {
     fn issue(&mut self) -> Option<Self::Value>;
     fn recycle(&mut self, value: Self::Value);
     fn used(&self) -> Self::Length;
-    fn last(&self) -> Self::Value;
+    fn last(&self) -> Option<Self::Value>;
     fn is_value_in_use(&self, value: &Self::Value) -> bool;
 }
 
@@ -60,7 +60,7 @@ impl<C: Coin> IdMint<C> {
     }
 
     pub fn last(&self) -> Option<C> {
-        C::new(self.inner.last())
+        C::new(self.inner.last()?)
     }
 
     pub fn is_value_in_use(&self, value: &C) -> bool {

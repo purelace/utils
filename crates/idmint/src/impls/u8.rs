@@ -63,10 +63,12 @@ impl Mint for U8Mint {
 
     /// Returns the last used value (in the entire range)
     #[inline]
-    fn last(&self) -> Self::Value {
-        self.next
-            .saturating_sub(1)
-            .min(self.reserved.saturating_sub(1))
+    fn last(&self) -> Option<Self::Value> {
+        let previous = self.next.checked_sub(1)?;
+        if previous < self.reserved {
+            return None;
+        }
+        Some(previous)
     }
 
     #[inline]
@@ -159,8 +161,7 @@ impl Mint for NonZeroU8Mint {
 
     #[inline]
     fn issue(&mut self) -> Option<Self::Value> {
-        // SAFETY: 0 is reserved value
-        unsafe { Some(NonZeroU8::new_unchecked(self.0.issue()?)) }
+        NonZeroU8::new(self.0.issue()?)
     }
 
     #[inline]
@@ -174,9 +175,8 @@ impl Mint for NonZeroU8Mint {
     }
 
     #[inline]
-    fn last(&self) -> Self::Value {
-        // SAFETY: 0 is reserved value
-        unsafe { NonZeroU8::new_unchecked(self.0.last()) }
+    fn last(&self) -> Option<Self::Value> {
+        NonZeroU8::new(self.0.last()?)
     }
 
     #[inline]

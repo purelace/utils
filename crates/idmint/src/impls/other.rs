@@ -73,8 +73,8 @@ impl<V: Num> Mint for HeapMint<V> {
 
     /// Returns the last used value (in the entire range)
     #[inline]
-    fn last(&self) -> Self::Value {
-        self.next.saturating_sub(V::one())
+    fn last(&self) -> Option<Self::Value> {
+        self.next.checked_sub(&V::one())
     }
 
     #[inline]
